@@ -1,0 +1,37 @@
+From 6169220cd755ebad8c88ea4e4772cce3ac69fb61 Mon Sep 17 00:00:00 2001
+From: wangrong <wangrong@uniontech.com>
+Date: Thu, 3 Dec 2026 15:15:21 +0800
+Subject: [PATCH] build: lower minimum Boost version from 1.84.0 to 1.83.0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Relax find_package(Boost) version floor in cmake-utils/Dependencies.cmake
+to build against the boost1.83 packaged in UOS V25.
+
+调整 cmake-utils/Dependencies.cmake 中 find_package(Boost) 的版本下限，
+由 1.84.0 降至 1.83.0，以适配 UOS V25 自带的 boost1.83。
+
+Log: 调整 Boost 依赖版本下限至 1.83.0 适配 UOS V25
+PMS: TASK-398327
+Influence: 在 UOS V25（boost1.83）环境下可正常满足 CMake 依赖检查并完成构建。
+---
+ cmake-utils/Dependencies.cmake | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/cmake-utils/Dependencies.cmake b/cmake-utils/Dependencies.cmake
+index 55edf92..d67f9e6 100644
+--- a/cmake-utils/Dependencies.cmake
++++ b/cmake-utils/Dependencies.cmake
+@@ -5,7 +5,7 @@ target_link_libraries(CryfsDependencies_range-v3 INTERFACE range-v3::range-v3)
+ 
+ # Setup boost dependency
+ set(Boost_USE_STATIC_LIBS OFF)
+-find_package(Boost 1.84.0
++find_package(Boost 1.83.0
+         REQUIRED
+         COMPONENTS filesystem thread chrono program_options)
+ add_library(CryfsDependencies_boost INTERFACE)
+-- 
+2.50.1
+

@@ -1,2 +1,4 @@
 001-fuse3-up.patch
-002-system-cryptopp.patch
+fix-py3.12-build-error.patch
+sm4-cipher.patch
+build-lower-minimum-Boost-version-from-1.84.0-to-1.83.0.patch

@@ -1,3 +1,13 @@
+cryfs (1.0.3-2deepin1) unstable; urgency=medium
+
+  * Remove 002-system-cryptopp.patch to use the bundled cryptopp
+  * Add fix-py3.12-build-error.patch
+  * Add sm4-cipher.patch
+  * Add build-lower-minimum-Boost-version-from-1.84.0-to-1.83.0.patch
+  * Adjust build dependencies
+
+ -- wangrong <wangrong@uniontech.com>  Thu, 03 Dec 2026 21:50:25 +0800
+
 cryfs (1.0.3-2) unstable; urgency=medium
 
   * Bump Standards-Version to 4.7.4.
